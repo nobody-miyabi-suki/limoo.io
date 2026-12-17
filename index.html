@@ -92,7 +92,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:26px 22px;bac
 /* ===== محتوای قابل تغییر ===== */
 var PHOTOS=[]; /* مثلا ["a.jpg","b.jpg","c.jpg"] کنار index.html */
 var MESSAGE="ببین... می‌دونم... یکم خرم، نه؟ 😂\nاز اولین پیامی که بهت دادم یه حسی داشتم... انگار یه چیزی‌ت فرق داشت.\nنمی‌خوام رمانتیکش کنم، چون آدمش نیستم. ولی... می‌خوام بیشتر بشناسمت، بیشتر بدونم، و تو هم بیشتر درباره‌م بدونی.\nآره... حتی صورتمم ندیدی... (اگه خواستی میدم 😂)\nآره... دارم زیاده‌روی می‌کنم. دوست‌دخ... دوست‌دختر خب... زیادیییه، ولی خب... خیلی کیوتی، نمی‌تونم جلوی خودمو بگیرم خب...\nبه قول خودت:\n«عاشقم شدی می‌دونم\nاز بس که من خوبم»\nآره... از بس که خوبی... 😊😂";
-var YES_PHOTO="Matthew.jpg"
+var YES_PHOTO="Matthew.jpg"; /* عکس بعد از «آره»، مثلا "photo.jpg" */
 var MUSIC="music.mp3"; /* فایل mp3 کنار index.html؛ خالی = بدون آهنگ. با زدن «بله؟» پخش میشه */
 var MUSIC_START=15; /* آهنگ از این ثانیه شروع میشه (و تکرارش هم از همین ثانیه) */
 var NOTES=[
@@ -113,10 +113,11 @@ function type(el,txt,done){
  tm=setInterval(function(){k++;el.textContent=ch.slice(0,k).join("");if(k>=ch.length)end()},Math.min(42,4200/ch.length));
  el.onclick=end;
 }
-function scene(txt,after){
+function scene(txt,after,instant){
  box.innerHTML='<p class="line" id="ln"></p><div id="act"></div>';
  var ln=document.getElementById("ln");if(txt.length>120)ln.className+=" long";
- type(ln,txt,function(){var a=document.getElementById("act");a.className="act";after(a)});
+ var go=function(){var a=document.getElementById("act");a.className="act";after(a)};
+ if(instant){ln.textContent=txt;go()}else type(ln,txt,go);
 }
 var S=[["ام... کوثر؟","بله؟"],["راستش... این سایت رو برای تو ساختم 🙈","خب؟"],["یه چیزی هم هست که... نمی‌دونم چطوری بگم. دارم خجالت می‌کشم 😳","بگو دیگه"]];
 function step(){
@@ -124,7 +125,7 @@ function step(){
  scene(s[0],function(a){a.innerHTML='<button class="b main" id="nx">'+s[1]+'</button>';
   document.getElementById("nx").onclick=function(){if(i===0&&window.startMusic)startMusic();i++;i<S.length?step():(MESSAGE?msg():ask())}});
 }
-function msg(){scene(MESSAGE,function(a){a.innerHTML='<button class="b main" id="nx">خب...</button>';document.getElementById("nx").onclick=ask})}
+function msg(){scene(MESSAGE,function(a){a.innerHTML='<button class="b main" id="nx">خب...</button>';document.getElementById("nx").onclick=ask},true)}
 function ask(){
  scene("میشه... دوست دخترم بشی؟ 🙈",function(a){
   a.innerHTML='<p class="shy">(می‌دونم زوده، ولی خواستم بگم)</p><div class="pair"><button class="b main" id="y">آره 💜</button><button class="b ghost" id="t">یکم وقت می‌خوام</button></div>';
